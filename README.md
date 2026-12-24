@@ -2,11 +2,11 @@
 
 一个本地优先的 Android 吉他谱播放器与练习搭档：在暖色纸面上用一束匀速移动的光带你读谱，用合成吉他和节拍器陪练，也可以自己写谱、导入六线谱或从 PDF／图片生成可校对的识谱草稿。
 
-当前版本：**v1.0.0 首个公开预览**（Android 8.0+）。这是源码仓库；可安装的 APK 与校验值在 [GitHub Releases](https://github.com/beimiankang-lab/tabloom/releases/latest) 提供。
+当前版本：**v1.0.0 首个公开预览**（Android 8.0+）。这是源码仓库；可安装的 APK 与校验值在 [GitHub Releases · v1.0.0](https://github.com/beimiankang-lab/tabloom/releases/tag/v1.0.0) 提供。
 
 ## 安装
 
-- **APK**：[GitHub Releases · v1.0.0](https://github.com/beimiankang-lab/tabloom/releases/latest) 中的 `Tabloom-1.0.0-android.apk`
+- **APK**：[GitHub Releases · v1.0.0](https://github.com/beimiankang-lab/tabloom/releases/tag/v1.0.0) 中的 `Tabloom-1.0.0-android.apk`
 - **系统**：Android 8.0（API 26）及以上
 - 把 APK 传到 Android 手机，允许「安装未知来源应用」后安装即可。
 - 本包是 **release 模式**但使用 Android debug 证书签名，适合本地安装试用；正式上架前请在 `android/app/build.gradle.kts` 换成自己的私有 release keystore，并妥善保留它。
