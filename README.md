@@ -61,6 +61,8 @@ test/
   grid_omr_test.dart                 合成六线谱页面上的 OCR 坐标绑定测试
 specs/                               产品与工程规格（v1.0.0）
 tool/                                仅本地的网格识谱命令行冒烟工具
+.agents/skills/verify-tabloom/       项目级真机/模拟器验收技能与功能地图
+scripts/tabloom-verify.ps1           隔离 API 30 模拟器启动、驱动、取证与清理助手
 ```
 
 ## 开发与验证
@@ -80,7 +82,8 @@ flutter build apk --release
 - `flutter analyze`：No issues found。
 - `flutter build apk --release`：构建成功，APK 由 Android SDK 的 `apksigner` 以 v2 方案验证通过。
 - 网格识谱在当前工作环境中用 PDF 渲染的 13 页不同版式样例做过冒烟测试；尾行很短、装饰背景重或非标准排版的页面仍可能漏检，因此产品流程把它限定为需校对的草稿。
-- **未在 Android 真机或模拟器上运行过**：这个构建环境没有 Android 设备，也没有可启动的系统镜像。构建成功和单测通过不代表具体机型上的麦克风、音频延迟和识谱体验已经实测；首次安装建议先在安静环境试一首示例曲，再试导入和练习。
+- **已在独立 API 30 x86_64 模拟器上验证**：`scripts/tabloom-verify.ps1` 安装 release APK 后，实际走通了光照路径切换与保存、循环播放跨过 24 秒时长边界、暂停以及 AudioTrack 状态切换。证据保存在本机被 Git 忽略的 `.verify/evidence/playback-light/`。项目级验收技能见 [verify-tabloom](.agents/skills/verify-tabloom/SKILL.md)，功能地图与已/未验证边界见 [features/README.md](.agents/skills/verify-tabloom/features/README.md)。
+- **仍未在 Android 真机上运行过**：模拟器验证不能替代具体机型的麦克风、音频延迟、触感、SysBar 行为与识谱体验实测；首次安装建议先在安静环境试一首示例曲，再试导入和练习。
 
 ## 主要限制
 
